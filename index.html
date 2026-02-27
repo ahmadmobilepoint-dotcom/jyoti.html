@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funny Quiz for You 😄</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #f6d365, #fda085);
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+        .quiz-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #ff6f61;
+        }
+        button {
+            background: #ff6f61;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #ff4b3e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Jyoti ka Funny Quiz 😜</h1>
+        <div id="quiz"></div>
+        <button id="nextBtn">Next</button>
+        <div id="result" style="margin-top: 20px; font-size: 20px;"></div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Jyoti ka favourite snack kya hai?",
+                options: ["Chips 🍟", "Chocolate 🍫", "Pizza 🍕", "Salad 🥗"],
+                answer: "Chocolate 🍫"
+            },
+            {
+                question: "Jyoti ka superpower agar hota toh kya hota?",
+                options: ["Teleportation ✈️", "Flying 🦅", "Unlimited Ice Cream 🍦", "Invisible 👻"],
+                answer: "Unlimited Ice Cream 🍦"
+            },
+            {
+                question: "Jyoti sabse zyada kaunse emoji use karti hai?",
+                options: ["😂", "😍", "😎", "🤔"],
+                answer: "😂"
+            },
+            {
+                question: "Jyoti ki secret talent kya hai?",
+                options: ["Dance 💃", "Sleep 😴", "Sing 🎤", "Nap anywhere 🛌"],
+                answer: "Nap anywhere 🛌"
+            },
+            {
+                question: "Jyoti sabse zyada gussa kis cheez pe hoti hai?",
+                options: ["Late friends ⏰", "Spicy food 🌶️", "Math homework 📝", "Alarm clock ⏰"],
+                answer: "Late friends ⏰"
+            },
+            {
+                question: "Jyoti ka dream pet kya hai?",
+                options: ["Dog 🐶", "Cat 🐱", "Dragon 🐉", "Turtle 🐢"],
+                answer: "Dragon 🐉"
+            },
+            {
+                question: "Jyoti party me sabse pehle kya karti hai?",
+                options: ["Dance 💃", "Selfie 🤳", "Eat 🍔", "Sing 🎤"],
+                answer: "Selfie 🤳"
+            },
+            {
+                question: "Jyoti ka favourite movie genre kya hai?",
+                options: ["Comedy 😂", "Horror 👻", "Romance 💖", "Action 💥"],
+                answer: "Comedy 😂"
+            },
+            {
+                question: "Jyoti agar superhero hoti, toh costume ka color kya hota?",
+                options: ["Pink 💗", "Black 🖤", "Blue 💙", "Rainbow 🌈"],
+                answer: "Pink 💗"
+            },
+            {
+                question: "Jyoti sabse weird habit kya rakhti hai?",
+                options: ["Talking to plants 🌱", "Talking to mirror 🪞", "Eating ice cream at night 🍦", "Dancing in kitchen 💃"],
+                answer: "Talking to plants 🌱"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const quiz = document.getElementById('quiz');
+        const nextBtn = document.getElementById('nextBtn');
+        const result = document.getElementById('result');
+
+        function loadQuestion() {
+            if(currentQuestion < quizData.length){
+                const q = quizData[currentQuestion];
+                let optionsHtml = "";
+                q.options.forEach(opt => {
+                    optionsHtml += `<button onclick="checkAnswer('${opt}')">${opt}</button>`;
+                });
+                quiz.innerHTML = `<h2>${q.question}</h2>${optionsHtml}`;
+            } else {
+                quiz.innerHTML = "";
+                result.innerHTML = `🎉 Quiz complete! Jyoti, tumhari funny score hai: ${score}/${quizData.length}`;
+                nextBtn.style.display = "none";
+            }
+        }
+
+        function checkAnswer(selected) {
+            const correct = quizData[currentQuestion].answer;
+            if(selected === correct) score++;
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        nextBtn.addEventListener('click', loadQuestion);
+
+        // Load first question
+        loadQuestion();
+    </script>
+
+</body>
+</html>
